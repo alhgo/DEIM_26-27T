@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class HUDManager : MonoBehaviour
@@ -36,5 +37,10 @@ public class HUDManager : MonoBehaviour
         GOMenu.SetActive(true);
         GO_retry.Select();
 
+    }
+
+    public void CambiarEscena(int scene)
+    {
+        SceneManager.LoadScene(scene);
     }
 }

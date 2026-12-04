@@ -531,3 +531,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   mySpeed: 60
+  rotar: 1

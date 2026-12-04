@@ -56,8 +56,12 @@ public class PlayerManager : MonoBehaviour
     }
     private void Update()
     {
-        MovePlayer();
-        RotatePlayer();
+        if(alive == true)
+        {
+            MovePlayer();
+            RotatePlayer();
+
+        }
     }
 
     void MovePlayer()
@@ -98,6 +102,27 @@ public class PlayerManager : MonoBehaviour
     void Shoot()
     {
         print("POOOM");
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        string otherTag = other.gameObject.tag;
+        if(otherTag == "Sea" || otherTag == "Zeppelin")
+        {
+            Die();
+            if(otherTag == "Zeppelin")
+            {
+                Destroy(other.gameObject);
+
+            }
+        }
+
+    }
+
+    void Die()
+    {
+        alive = false;
+        moveSpeed = 0;
     }
 
     private void OnEnable()

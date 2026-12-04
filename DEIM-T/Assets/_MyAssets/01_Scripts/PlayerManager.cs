@@ -26,6 +26,9 @@ public class PlayerManager : MonoBehaviour
     private Vector3 velocity = Vector3.zero;
     Vector3 currentRot;
 
+    //HUD Manager
+    [SerializeField] HUDManager hudManager;
+
     private void Awake()
     {
         inputActions = new MyInputActions();
@@ -123,6 +126,14 @@ public class PlayerManager : MonoBehaviour
     {
         alive = false;
         moveSpeed = 0;
+        inputActions.Player.Disable();
+        Invoke("GO", 4f);
+    }
+
+    void GO()
+    {
+
+        hudManager.ShowGO();
     }
 
     private void OnEnable()
